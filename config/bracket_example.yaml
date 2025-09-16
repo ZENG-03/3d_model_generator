@@ -1,0 +1,33 @@
+# 支架参数化生成配置文件示例
+type: bracket
+
+# 输出设置
+output: "examples/bracket_100x50.stl"
+validate: true
+repair: true
+
+# 支架参数
+parameters:
+  length: 100.0          # 支架长度(mm)
+  width: 50.0            # 支架宽度(mm)
+  height: 30.0           # 支架高度(mm)
+  thickness: 5.0         # 壁厚(mm)
+  hole_diameter: 8.0     # 安装孔直径(mm)
+  holes: 4               # 安装孔数量
+  corner_radius: 5.0     # 圆角半径(mm)
+  reinforcement: true    # 是否添加加强筋
+
+# 校验设置
+validation:
+  min_thickness: 0.5     # 最小壁厚(mm)
+  max_overhang: 45.0     # 最大悬垂角度(度)
+  min_feature_size: 0.2  # 最小特征尺寸(mm)
+
+# 修复设置
+repair:
+  fill_holes: true       # 填充孔洞
+  remove_duplicates: true # 移除重复面
+  fix_normals: true      # 修复法向量
+  remove_degenerate: true # 移除退化面
+  merge_vertices: true   # 合并重复顶点
+  smooth: false          # 平滑处理

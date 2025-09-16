@@ -1,0 +1,32 @@
+# 齿轮参数化生成配置文件示例
+type: gear
+
+# 输出设置
+output: "examples/gear_20t.stl"
+validate: true
+repair: true
+
+# 齿轮参数
+parameters:
+  teeth: 20              # 齿数
+  diameter: 50.0         # 齿轮直径(mm)
+  thickness: 10.0        # 齿轮厚度(mm)
+  pressure_angle: 20.0   # 压力角(度)
+  hole_diameter: 10.0    # 中心孔直径(mm)
+  clearance: 0.25        # 齿顶间隙(mm)
+  backlash: 0.1          # 齿侧间隙(mm)
+
+# 校验设置
+validation:
+  min_thickness: 0.5     # 最小壁厚(mm)
+  max_overhang: 45.0     # 最大悬垂角度(度)
+  min_feature_size: 0.2  # 最小特征尺寸(mm)
+
+# 修复设置
+repair:
+  fill_holes: true       # 填充孔洞
+  remove_duplicates: true # 移除重复面
+  fix_normals: true      # 修复法向量
+  remove_degenerate: true # 移除退化面
+  merge_vertices: true   # 合并重复顶点
+  smooth: false          # 平滑处理
